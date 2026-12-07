@@ -1,6 +1,5 @@
-# The plugin's checks (scripts/check.mjs) and Claude Code's own, on every push to main and every pull request. A pull
-# request the skill sync opens doesn't start workflows by itself (GitHub's rule for its token): run this one on its
-# branch with `gh workflow run ci.yml --ref <branch>`.
+# The plugin's checks (scripts/check.mjs) and Claude Code's own, on every push to main and every pull request, and by
+# hand on any branch.
 name: CI
 
 on:

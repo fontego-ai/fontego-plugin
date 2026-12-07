@@ -11,7 +11,7 @@ manifests and docs in English.
 - **The skill is written once, in fontego-cli** (`cli/src/skills/fontego/SKILL.md`, which `fontego setup` installs
   too). Here it is a copy, never edited by hand: `skills/fontego/SOURCE` names the commit it was copied from, the check
   compares them byte for byte, and `scripts/sync-skill.mjs` copies a new one (weekly, from the latest fontego-cli
-  release, as a pull request: `.github/workflows/skill-sync.yml`).
+  release, as a branch and an issue that links it: `.github/workflows/skill-sync.yml`).
 - **The MCP is each person's own server.** Nothing here names a server. Claude Code asks for the address when the
   plugin is installed (`userConfig.mcp_url`) and signs in with OAuth; Fontego's authorization server takes clients
   by their client ID metadata document (CIMD), which Claude Code has, and has no dynamic client registration. Every

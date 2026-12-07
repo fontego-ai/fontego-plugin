@@ -80,7 +80,7 @@ such as claude.ai and Claude Desktop.
 | `skills/fontego/SKILL.md` | The skill, copied from fontego-cli (`skills/fontego/SOURCE` says from where) |
 
 The skill is written once, in fontego-cli (`cli/src/skills/fontego/SKILL.md`). This repository keeps a copy, checked
-on every push, and a weekly job proposes the new one when a fontego-cli release changes it.
+on every push, and a weekly job prepares the new one when a fontego-cli release changes it.
 
 ## Privacy
 

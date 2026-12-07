@@ -1,5 +1,6 @@
-# Every Monday, and when run by hand: if the latest fontego-cli release changed the skill, a pull request with its copy
-# (scripts/sync-skill.mjs). Merging it isn't a release yet: bump the version and tag it (AGENTS.md, "Releasing").
+# Every Monday, and when run by hand: if the latest fontego-cli release changed the skill, a branch with its copy
+# (scripts/sync-skill.mjs) and an issue that links it, ready to become a pull request (the organization doesn't let
+# workflows open pull requests). Merging it isn't a release yet: bump the version and tag it (AGENTS.md, "Releasing").
 name: Skill sync
 
 on:
@@ -9,7 +10,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 jobs:
   sync:
@@ -34,7 +35,7 @@ jobs:
         run: |
           branch="skill-sync/$RELEASE"
           if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
-            echo "The pull request for fontego-cli $RELEASE's skill is already open."
+            echo "The branch with fontego-cli $RELEASE's skill is already there."
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -43,6 +44,7 @@ jobs:
           git add skills/fontego
           git commit -m "skill: fontego-cli $RELEASE's"
           git push origin "$branch"
-          gh pr create --head "$branch" --title "The skill of fontego-cli $RELEASE" --body "fontego-cli $RELEASE changed the skill (\`cli/src/skills/fontego/SKILL.md\` at $COMMIT); this is its copy.
+          compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          gh issue create --title "The skill of fontego-cli $RELEASE" --body "fontego-cli $RELEASE changed the skill (\`cli/src/skills/fontego/SKILL.md\` at $COMMIT). Its copy is on the branch \`$branch\`: [open the pull request]($compare).
 
-          Before merging: run CI on this branch (\`gh workflow run ci.yml --ref $branch\`), read the change, and bump the plugin's version here (\`node scripts/version.mjs X.Y.Z\`) so agents update it. After merging, tag the release (AGENTS.md, \"Releasing\")."
+          Before merging it: read the change, and bump the plugin's version on the branch (\`node scripts/version.mjs X.Y.Z\`) so agents update it. After merging, tag the release (AGENTS.md, \"Releasing\")."
