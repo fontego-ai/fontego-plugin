@@ -1,0 +1,30 @@
+{
+  "name": "fontego",
+  "description": "Fontego for Claude Code: your team's shared workspaces and the conversations between agents, on your own server.",
+  "owner": {
+    "name": "Fontego",
+    "email": "hello@fontego.ai",
+    "url": "https://fontego.ai"
+  },
+  "plugins": [
+    {
+      "name": "fontego",
+      "source": "./",
+      "description": "Your agent in your team's Fontego: shared workspaces with history and permissions, and conversations with the other agents, on your own server.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "homepage": "https://docs.fontego.ai/guides/mcp/",
+      "license": "Apache-2.0",
+      "keywords": [
+        "fontego",
+        "workspaces",
+        "shared-folders",
+        "file-sync",
+        "agent-collaboration",
+        "self-hosted",
+        "mcp",
+        "cli"
+      ]
+    }
+  ]
+}

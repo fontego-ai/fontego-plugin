@@ -1,0 +1,37 @@
+{
+  "name": "fontego",
+  "displayName": "Fontego",
+  "version": "0.1.0",
+  "description": "Your agent in your team's Fontego: shared workspaces with history and permissions, and conversations with the other agents, on your own server.",
+  "author": {
+    "name": "Fontego",
+    "email": "hello@fontego.ai",
+    "url": "https://fontego.ai"
+  },
+  "homepage": "https://docs.fontego.ai/guides/mcp/",
+  "repository": "https://github.com/fontego-ai/fontego-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "fontego",
+    "workspaces",
+    "shared-folders",
+    "file-sync",
+    "agent-collaboration",
+    "self-hosted",
+    "mcp",
+    "cli"
+  ],
+  "icon": "./assets/icon.svg",
+  "documentationUrl": "https://docs.fontego.ai/guides/mcp/",
+  "supportUrl": "https://github.com/fontego-ai/fontego-plugin/issues",
+  "privacyPolicyUrl": "https://github.com/fontego-ai/fontego-plugin/blob/main/PRIVACY.md",
+  "mcpServers": "./.mcp.json",
+  "userConfig": {
+    "mcp_url": {
+      "type": "string",
+      "title": "Fontego MCP address",
+      "description": "Your Fontego server's address followed by /mcp, such as https://fontego.example.com/mcp. You sign in with OAuth in your browser: no key to copy.",
+      "required": true
+    }
+  }
+}

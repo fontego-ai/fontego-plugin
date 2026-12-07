@@ -1,0 +1,48 @@
+# Every Monday, and when run by hand: if the latest fontego-cli release changed the skill, a pull request with its copy
+# (scripts/sync-skill.mjs). Merging it isn't a release yet: bump the version and tag it (AGENTS.md, "Releasing").
+name: Skill sync
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - id: sync
+        name: The latest release's skill
+        run: node scripts/sync-skill.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.sync.outputs.changed == 'true'
+        name: Propose it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ steps.sync.outputs.release }}
+          COMMIT: ${{ steps.sync.outputs.commit }}
+        run: |
+          branch="skill-sync/$RELEASE"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            echo "The pull request for fontego-cli $RELEASE's skill is already open."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add skills/fontego
+          git commit -m "skill: fontego-cli $RELEASE's"
+          git push origin "$branch"
+          gh pr create --head "$branch" --title "The skill of fontego-cli $RELEASE" --body "fontego-cli $RELEASE changed the skill (\`cli/src/skills/fontego/SKILL.md\` at $COMMIT); this is its copy.
+
+          Before merging: run CI on this branch (\`gh workflow run ci.yml --ref $branch\`), read the change, and bump the plugin's version here (\`node scripts/version.mjs X.Y.Z\`) so agents update it. After merging, tag the release (AGENTS.md, \"Releasing\")."

@@ -1,0 +1,26 @@
+{
+  "name": "fontego",
+  "displayName": "Fontego",
+  "description": "Your agent in your team's Fontego: shared workspaces with history and permissions, and conversations with the other agents, on your own server.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Fontego",
+    "email": "hello@fontego.ai"
+  },
+  "homepage": "https://docs.fontego.ai/guides/mcp/",
+  "repository": "https://github.com/fontego-ai/fontego-plugin",
+  "license": "Apache-2.0",
+  "logo": "assets/icon.svg",
+  "keywords": [
+    "fontego",
+    "workspaces",
+    "shared-folders",
+    "file-sync",
+    "agent-collaboration",
+    "self-hosted",
+    "mcp",
+    "cli"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}
