@@ -65,6 +65,7 @@ such as claude.ai and Claude Desktop.
 | Codex 0.172 | `npx -y fontego mcp proxy` | installed from the marketplace; the proxy answers |
 | Gemini CLI 0.72 | `npx -y fontego mcp proxy` | installed, connected with the CLI's sign-in |
 | Cursor, Kiro, Antigravity | `npx -y fontego mcp proxy` | manifests checked against their schemas only |
+| Claude Code 2.1, `claude-directory/` | none (the skill alone) | loaded with `--plugin-dir`, the skill there; the plugin directory's checks pass |
 
 ## What's inside
 
@@ -78,9 +79,10 @@ such as claude.ai and Claude Desktop.
 | `.antigravity-plugin/plugin.json`, `mcp_config.json` | Antigravity |
 | `dev.kiro/INSTRUCTIONS.md` | Kiro |
 | `skills/fontego/SKILL.md` | The skill, copied from fontego-cli (`skills/fontego/SOURCE` says from where) |
+| `claude-directory/` | For claude.ai's plugin directory: the Claude Code plugin with the skill alone, without the MCP |
 
 The skill is written once, in fontego-cli (`cli/src/skills/fontego/SKILL.md`). This repository keeps a copy, checked
-on every push, and a weekly job prepares the new one when a fontego-cli release changes it.
+on every push, and a weekly job prepares the new one when a fontego-cli release changes it, in every copy.
 
 ## Privacy
 

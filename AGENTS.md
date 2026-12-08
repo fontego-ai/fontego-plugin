@@ -11,12 +11,20 @@ manifests and docs in English.
 - **The skill is written once, in fontego-cli** (`cli/src/skills/fontego/SKILL.md`, which `fontego setup` installs
   too). Here it is a copy, never edited by hand: `skills/fontego/SOURCE` names the commit it was copied from, the check
   compares them byte for byte, and `scripts/sync-skill.mjs` copies a new one (weekly, from the latest fontego-cli
-  release, as a branch and an issue that links it: `.github/workflows/skill-sync.yml`).
+  release, as a branch and an issue that links it: `.github/workflows/skill-sync.yml`). It writes every copy
+  (`SKILL_COPIES` in `scripts/lib.mjs`), `claude-directory/`'s too, so they never drift apart.
 - **The MCP is each person's own server.** Nothing here names a server. Claude Code asks for the address when the
   plugin is installed (`userConfig.mcp_url`) and signs in with OAuth; Fontego's authorization server takes clients
   by their client ID metadata document (CIMD), which Claude Code has, and has no dynamic client registration. Every
   other agent runs the stdio proxy, `npx -y fontego mcp proxy`, which uses the CLI's sign-in (`fontego login`), as
   `fontego mcp add` sets them up. An agent moves to OAuth here only after it was tested against a real Fontego.
+- **claude.ai's plugin directory gets the skill alone, from `claude-directory/`.** Its portal takes from a publisher
+  that isn't verified only a plugin folder with a short list of files (no `package.json`, no other agents' manifests)
+  and an MCP only at a fixed public URL, which a self-hosted product has none of. So `claude-directory/` is the same
+  Claude Code plugin (name, version, author) without the MCP: `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`
+  (the listing icon, a square PNG the portal takes once, when the plugin is first saved there), the skill, a README of
+  40 words or more and the LICENSE, and nothing else. `npm run check` holds it to that. It is in no marketplace of
+  ours; the full plugin stays the one to install.
 - **No secrets and nothing that phones home.** No tokens, no analytics, no hooks.
 - **Fontego is the name; nothing personal in the manifests.** The author is "Fontego" (hello@fontego.ai).
 
@@ -34,6 +42,7 @@ manifests and docs in English.
 | `.antigravity-plugin/plugin.json`, `mcp_config.json` | Antigravity: its manifest wins over `plugin.json`, and it reads MCP only from `mcp_config.json` |
 | `dev.kiro/INSTRUCTIONS.md` | Kiro, when the power is active |
 | `assets/icon.svg`, `assets/icon.png` | Fontego's symbol (from fontego-app's `web/src/brand.ts`; 512 px PNG) |
+| `claude-directory/` | claude.ai's plugin directory: the Claude Code plugin with the skill alone (Principles above) |
 | `scripts/` | `check.mjs` (the test), `version.mjs`, `sync-skill.mjs`, `lib.mjs` |
 
 ## Checking
@@ -42,6 +51,7 @@ manifests and docs in English.
 npm ci
 npm run check                        # schemas, one name and version, each agent's MCP, the skill vs SOURCE
 claude plugin validate --strict .    # Claude Code's own check (CI runs it with a pinned Claude Code)
+claude plugin validate --strict claude-directory   # the same, plus the plugin directory's checks
 ```
 
 To try it for real against a Fontego, on a test server and in a scratch project, never your own config:

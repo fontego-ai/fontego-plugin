@@ -5,12 +5,13 @@
 //   node scripts/sync-skill.mjs --commit <sha>   any commit (its 40 hex digits)
 //
 // The plugin follows the CLI people install, so by default it takes the skill of the latest release. A release from
-// before the skill had a file of its own, or one whose skill is the same as ours, changes nothing. The weekly workflow
-// (.github/workflows/skill-sync.yml) runs it and proposes what changed as a pull request.
+// before the skill had a file of its own, or one whose skill is the same as ours, changes nothing. It writes every copy
+// (SKILL_COPIES: the plugin's and claude-directory's). The weekly workflow (.github/workflows/skill-sync.yml) runs it
+// and leaves what changed on a branch, with an issue.
 
 import { appendFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CLI_REPO, CLI_SKILL_PATH, ROOT, SKILL, fileAt, github, readText, writeSource } from "./lib.mjs";
+import { CLI_REPO, CLI_SKILL_PATH, ROOT, SKILL_COPIES, fileAt, github, readText, writeSource } from "./lib.mjs";
 
 const arg = (name) => {
   const i = process.argv.indexOf(name);
@@ -35,12 +36,12 @@ const text = await fileAt(CLI_REPO, commit, CLI_SKILL_PATH);
 if (text === null) {
   console.log(`${where} has no ${CLI_SKILL_PATH} (it predates the skill's own file): nothing to copy.`);
   output({ changed: "false" });
-} else if (text === readText(SKILL)) {
+} else if (SKILL_COPIES.every((copy) => readText(copy) === text)) {
   console.log(`The skill is already ${where}'s.`);
   output({ changed: "false" });
 } else {
-  writeFileSync(join(ROOT, SKILL), text);
+  for (const copy of SKILL_COPIES) writeFileSync(join(ROOT, copy), text);
   writeSource({ repo: CLI_REPO, commit, path: CLI_SKILL_PATH, note: release ?? "" });
-  console.log(`✔ ${SKILL} is now ${where}'s.`);
+  console.log(`✔ ${SKILL_COPIES.join(" and ")} are now ${where}'s.`);
   output({ changed: "true", release: release ?? commit.slice(0, 7), commit });
 }

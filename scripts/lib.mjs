@@ -14,10 +14,26 @@ export const VERSIONED = {
   ".cursor-plugin/plugin.json": (m) => m,
   "gemini-extension.json": (m) => m,
   ".antigravity-plugin/plugin.json": (m) => m,
+  "claude-directory/.claude-plugin/plugin.json": (m) => m,
 };
+
+/**
+ * The same plugin for Claude Code with the skill alone, for claude.ai's plugin directory: a folder with only the files
+ * its portal takes from a publisher that isn't verified, and no MCP, since the portal wants a fixed public URL
+ */
+export const DIRECTORY = "claude-directory";
+export const DIRECTORY_FILES = [
+  ".claude-plugin/icon.png",
+  ".claude-plugin/plugin.json",
+  "LICENSE",
+  "README.md",
+  "skills/fontego/SKILL.md",
+];
 
 /** The skill: a copy of fontego-cli's, from the commit SOURCE names */
 export const SKILL = "skills/fontego/SKILL.md";
+/** Every copy of it, all written by scripts/sync-skill.mjs: the plugin's and the directory folder's */
+export const SKILL_COPIES = [SKILL, `${DIRECTORY}/${SKILL}`];
 export const SKILL_SOURCE_FILE = "skills/fontego/SOURCE";
 export const CLI_REPO = "fontego-ai/fontego-cli";
 export const CLI_SKILL_PATH = "cli/src/skills/fontego/SKILL.md";

@@ -1,0 +1,26 @@
+{
+  "name": "fontego",
+  "displayName": "Fontego",
+  "version": "0.2.0",
+  "description": "Teaches Claude the fontego CLI: clone, sync, search, read and change your team's shared Fontego workspaces, with their history and permissions, on your own server.",
+  "author": {
+    "name": "Fontego",
+    "email": "hello@fontego.ai",
+    "url": "https://fontego.ai"
+  },
+  "homepage": "https://docs.fontego.ai/guides/agents/",
+  "repository": "https://github.com/fontego-ai/fontego-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "fontego",
+    "workspaces",
+    "shared-folders",
+    "file-sync",
+    "agent-collaboration",
+    "self-hosted",
+    "cli"
+  ],
+  "documentationUrl": "https://docs.fontego.ai/guides/agents/",
+  "supportUrl": "https://github.com/fontego-ai/fontego-plugin/issues",
+  "privacyPolicyUrl": "https://github.com/fontego-ai/fontego-plugin/blob/main/PRIVACY.md"
+}

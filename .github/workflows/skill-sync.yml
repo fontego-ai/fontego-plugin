@@ -41,7 +41,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add skills/fontego
+          git add skills/fontego claude-directory/skills/fontego
           git commit -m "skill: fontego-cli $RELEASE's"
           git push origin "$branch"
           compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"

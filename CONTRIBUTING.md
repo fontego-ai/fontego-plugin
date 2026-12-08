@@ -3,11 +3,12 @@
 Issues and pull requests are welcome. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). A
 security flaw goes privately, never in an issue: see [SECURITY.md](SECURITY.md).
 
-- **The skill isn't edited here.** `skills/fontego/SKILL.md` is a copy of fontego-cli's
-  (`cli/src/skills/fontego/SKILL.md`), which is also what `fontego setup` installs: change it in
+- **The skill isn't edited here.** `skills/fontego/SKILL.md` and `claude-directory/skills/fontego/SKILL.md` are copies
+  of fontego-cli's (`cli/src/skills/fontego/SKILL.md`), which is also what `fontego setup` installs: change it in
   [fontego-cli](https://github.com/fontego-ai/fontego-cli).
 - **A change to one agent's files** says which agent and version it was tested with.
-- **Check before you push:** `npm ci && npm run check`, and `claude plugin validate --strict .` if you have Claude Code.
+- **Check before you push:** `npm ci && npm run check`, and `claude plugin validate --strict .` and
+  `claude plugin validate --strict claude-directory` if you have Claude Code.
 
 `AGENTS.md` explains how the repository is laid out and released.
 
