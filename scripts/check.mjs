@@ -121,6 +121,10 @@ if (readText(`${DIRECTORY}/LICENSE`) !== readText("LICENSE")) fail(`${DIRECTORY}
 if (!readFileSync(join(ROOT, DIRECTORY, ".claude-plugin/icon.png")).equals(readFileSync(join(ROOT, "assets/icon.png")))) {
   fail(`${DIRECTORY}/.claude-plugin/icon.png should be a copy of assets/icon.png`);
 }
+// Its text can't have anyone add an MCP server, or install the plugin that has one: the portal refuses it
+if (/mcp add|plugin install|marketplace add/.test(readText(`${DIRECTORY}/README.md`))) {
+  fail(`${DIRECTORY}/README.md: no command that adds the MCP or the full plugin, the portal refuses it`);
+}
 const words = readText(`${DIRECTORY}/README.md`).split(/\s+/).filter(Boolean).length;
 if (words < 40) fail(`${DIRECTORY}/README.md has ${words} words; the portal wants 40 or more`);
 
@@ -128,8 +132,8 @@ if (words < 40) fail(`${DIRECTORY}/README.md has ${words} words; the portal want
 const source = readSource();
 const upstream = await fileAt(source.repo, source.commit, source.path);
 if (upstream === null) fail(`${source.repo}@${source.commit} has no ${source.path}`);
-for (const copy of SKILL_COPIES) {
-  if (upstream !== null && upstream !== readText(copy)) {
+for (const [copy, as] of Object.entries(SKILL_COPIES)) {
+  if (upstream !== null && as(upstream) !== readText(copy)) {
     fail(`${copy} isn't ${source.repo}@${source.commit.slice(0, 7)}:${source.path} (node scripts/sync-skill.mjs --commit ${source.commit} copies it)`);
   }
   if (!/^---\nname: fontego\ndescription: .+\n---\n/.test(readText(copy))) fail(`${copy}: its front matter should start with name: fontego and a description`);

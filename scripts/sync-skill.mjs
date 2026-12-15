@@ -36,12 +36,12 @@ const text = await fileAt(CLI_REPO, commit, CLI_SKILL_PATH);
 if (text === null) {
   console.log(`${where} has no ${CLI_SKILL_PATH} (it predates the skill's own file): nothing to copy.`);
   output({ changed: "false" });
-} else if (SKILL_COPIES.every((copy) => readText(copy) === text)) {
+} else if (Object.entries(SKILL_COPIES).every(([copy, as]) => readText(copy) === as(text))) {
   console.log(`The skill is already ${where}'s.`);
   output({ changed: "false" });
 } else {
-  for (const copy of SKILL_COPIES) writeFileSync(join(ROOT, copy), text);
+  for (const [copy, as] of Object.entries(SKILL_COPIES)) writeFileSync(join(ROOT, copy), as(text));
   writeSource({ repo: CLI_REPO, commit, path: CLI_SKILL_PATH, note: release ?? "" });
-  console.log(`✔ ${SKILL_COPIES.join(" and ")} are now ${where}'s.`);
+  console.log(`✔ ${Object.keys(SKILL_COPIES).join(" and ")} are now ${where}'s.`);
   output({ changed: "true", release: release ?? commit.slice(0, 7), commit });
 }

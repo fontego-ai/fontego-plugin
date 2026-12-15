@@ -32,8 +32,19 @@ export const DIRECTORY_FILES = [
 
 /** The skill: a copy of fontego-cli's, from the commit SOURCE names */
 export const SKILL = "skills/fontego/SKILL.md";
-/** Every copy of it, all written by scripts/sync-skill.mjs: the plugin's and the directory folder's */
-export const SKILL_COPIES = [SKILL, `${DIRECTORY}/${SKILL}`];
+/**
+ * The directory folder's skill is the same without the sentence that sets up Fontego's MCP: the portal refuses a plugin
+ * whose text has Claude or the user add a server the plugin doesn't declare ("Plugin text adds a server the plugin does
+ * not declare")
+ */
+const ADDS_MCP = " `fontego mcp add` connects the agents on this machine.";
+export function directorySkill(text) {
+  const out = text.replace(ADDS_MCP, "");
+  if (out.includes("mcp add")) throw new Error(`the skill still says "mcp add" for ${DIRECTORY}/: put its new wording in ADDS_MCP (scripts/lib.mjs)`);
+  return out;
+}
+/** Every copy of it, all written by scripts/sync-skill.mjs, with what each one changes: path → text */
+export const SKILL_COPIES = { [SKILL]: (text) => text, [`${DIRECTORY}/${SKILL}`]: directorySkill };
 export const SKILL_SOURCE_FILE = "skills/fontego/SOURCE";
 export const CLI_REPO = "fontego-ai/fontego-cli";
 export const CLI_SKILL_PATH = "cli/src/skills/fontego/SKILL.md";

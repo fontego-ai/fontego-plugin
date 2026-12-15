@@ -12,7 +12,8 @@ manifests and docs in English.
   too). Here it is a copy, never edited by hand: `skills/fontego/SOURCE` names the commit it was copied from, the check
   compares them byte for byte, and `scripts/sync-skill.mjs` copies a new one (weekly, from the latest fontego-cli
   release, as a branch and an issue that links it: `.github/workflows/skill-sync.yml`). It writes every copy
-  (`SKILL_COPIES` in `scripts/lib.mjs`), `claude-directory/`'s too, so they never drift apart.
+  (`SKILL_COPIES` in `scripts/lib.mjs`), `claude-directory/`'s too, so they never drift apart; that one goes without the
+  sentence on `fontego mcp add`, because the portal refuses text that adds a server the plugin doesn't declare.
 - **The MCP is each person's own server.** Nothing here names a server. Claude Code asks for the address when the
   plugin is installed (`userConfig.mcp_url`) and signs in with OAuth; Fontego's authorization server takes clients
   by their client ID metadata document (CIMD), which Claude Code has, and has no dynamic client registration. Every

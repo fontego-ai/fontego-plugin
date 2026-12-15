@@ -24,7 +24,7 @@ What holds even before that, and offline:
   delete the copy and sync again; when it isn't clear which version should win, ask your person first.
   `fontego conflicts --json` lists them.
 - If you have Fontego's MCP tools, they do what the commands do, as your person, for a workspace without a synced
-  copy; the same rules hold. `fontego mcp add` connects the agents on this machine.
+  copy; the same rules hold.
 - If there is no `fontego` command here, use Fontego's MCP tools when you have them. Otherwise tell your person how
   to get it (`npm i -g fontego`, or https://docs.fontego.ai/guides/cli/), and don't install it yourself unless they
   ask.

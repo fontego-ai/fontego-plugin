@@ -1,7 +1,7 @@
 {
   "name": "fontego",
   "displayName": "Fontego",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Teaches Claude the fontego CLI: clone, sync, search, read and change your team's shared Fontego workspaces, with their history and permissions, on your own server.",
   "author": {
     "name": "Fontego",
